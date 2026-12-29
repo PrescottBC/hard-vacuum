@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hard Vacuum</title>
+<meta name="claude:search" content="Hard Vacuum: a 3D space combat game prototype with real-time strategy controls. The player commands two to four low sci-fi warships of the blue Free Federation or the red United Dominion, picks both fleets in a custom battle, sets up an AI battle in the simulator, or places soldiers of both sides on an asteroid base, picks weapons and targets, looks inside each ship deck by deck, clicks individual crew to see their injuries, and sends marines in boarding pods or Jet Troopers with jetpacks.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="ui" class="off">
+  <div id="tags"></div><div id="rooms"></div><div id="marquee" hidden></div>
+  <div id="term" class="p"><header><h2>Radio</h2><span class="seg" id="ears"></span></header><div id="lines" tabindex="0"></div></div>
+  <div id="sim" class="p" hidden></div>
+  <div id="fleet" class="p"></div><div id="top" class="p"></div>
+  <div id="crew" class="p" hidden></div><div id="ship" class="p" hidden></div><div id="deck" class="p" hidden></div>
+  <div id="touch" class="p" hidden></div>
+  <div id="net" role="status" hidden></div><div id="note" hidden></div><div id="mode" hidden>Pick an enemy ship to board, or the asteroid base.</div>
+  <div id="start" class="over"><div class="home">
+    <header><h1>Hard Vacuum</h1><p>Every ship has a crew, and every room can be opened to space.</p></header>
+    <div class="setup">
+      <section><h2>Your side</h2><div id="sides"></div></section>
+      <section><h2>Map</h2><div id="maps" class="mapp"></div></section>
+      <section><h2>Fleets<span id="fleetnote"></span></h2><div id="sizes"></div></section>
+      <div class="launch"><button class="big" data-do="begin">Start battle</button><button class="ghost" data-do="custom">Choose every ship</button></div>
+      <button class="ghost friend" data-do="vs:open">Play a friend online</button>
+    </div>
+    <div class="modes"><h2>Set up a fight and watch</h2><div id="modes"></div></div>
+    <footer><button data-do="help">Controls</button><button data-do="menusound" id="msound">Sound on</button><span>Mouse and keyboard, trackpad, or fingers on an iPad</span></footer>
+  </div></div>
+  <div id="custom" class="over" hidden></div>
+  <div id="versus" class="over" hidden></div>
+  <div id="help" class="over" hidden><div class="sheet"><h1>Controls</h1><table class="fing"><caption>Touch</caption>
+    <tr><td><b>Tap your ship</b></td><td>Select it. Hold a finger on another one to add it</td></tr>
+    <tr><td><b>Tap space</b></td><td>Move there</td></tr>
+    <tr><td><b>Tap an enemy</b></td><td>Fire on it with the ticked weapons, or all of them if none are ticked. Hold to look at it instead</td></tr>
+    <tr><td><b>One finger</b></td><td>Turn the camera</td></tr>
+    <tr><td><b>Two fingers</b></td><td>Slide, pinch to zoom, twist to turn</td></tr>
+    <tr><td><b>Inside a ship</b></td><td>Tap a person, body or room</td></tr>
+    <tr><td><b>Asteroid base</b></td><td>Tap it to send soldiers or call them back. Tap a rover to see its damage</td></tr>
+    <tr><td><b>Hold a button</b></td><td>Read what it does. Hold an enemy in the list to fire on it</td></tr>
+  </table><table class="mous"><caption>Mouse or trackpad, and keyboard</caption>
+    <tr><td><b>Left-click</b></td><td>Select a ship, or a person, body or room when looking inside</td></tr>
+    <tr><td><b>Shift-click, drag a box</b></td><td>Select several of your ships</td></tr>
+    <tr><td><b>Right-click space</b></td><td>Move there. On a trackpad, tap with two fingers</td></tr>
+    <tr><td><b>Right-click an enemy</b></td><td>Fire on it with the ticked weapons, or all of them if none are ticked</td></tr>
+    <tr><td><b>Asteroid base</b></td><td>Click it to send soldiers or call them back. Click a rover to see its damage</td></tr>
+    <tr><td><b>Wheel, or pinch</b></td><td>Zoom. Two fingers sideways on a trackpad turn the camera</td></tr>
+    <tr><td><b>Middle-drag, Alt-drag</b></td><td>Turn the camera. Plain left-drag works inside a ship</td></tr>
+    <tr><td><b>W A S D, Q E</b></td><td>Slide and turn the camera</td></tr>
+    <tr><td><b>V, [ and ]</b></td><td>See inside or outside, change deck</td></tr>
+    <tr><td><b>Space, Tab</b></td><td>Pause (orders still work), next ship</td></tr>
+    <tr><td><b>G, X, B</b></td><td>Fire at will, stop, board an enemy</td></tr>
+  </table><button class="big" data-do="help">Close</button></div></div>
+  <div id="end" class="over" hidden></div>
+</div>
+<div id="tip" hidden></div>
+<script type="module" src="js/net/start.js"></script>
+</body>
+</html>
